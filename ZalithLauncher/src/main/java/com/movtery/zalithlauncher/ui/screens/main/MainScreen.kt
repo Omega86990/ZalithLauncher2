@@ -343,7 +343,7 @@ private fun <E: TitledNavKey> TopBar(
                 if (parent == null) {
                     if (festivals.isEmpty()) {
                         Text(
-                            text = "${BuildKeys.LAUNCHER_IDENTIFIER} (Unofficial)",
+                            text = "${BuildKeys.LAUNCHER_NAME} (Unofficial)",
                             style = style,
                             softWrap = softWarp,
                             maxLines = maxLines

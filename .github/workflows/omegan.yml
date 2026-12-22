@@ -1,4 +1,4 @@
-name: Build OMEGAN_LUNCHER
+name: Build VILLAGE_LAUNCHER
 on:
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
           ./gradlew ZalithLauncher:assembleDebug -Darch=arm64
       - uses: actions/upload-artifact@v7
         with:
-          name: OMEGAN_LUNCHER-arm64
+          name: VILLAGE_LAUNCHER-arm64
           path: ZalithLauncher/build/outputs/apk/debug/*.apk
       - name: Publish APK to Releases
         env:
@@ -36,5 +36,5 @@ jobs:
         run: |
           gh release create "build-${{ github.run_number }}" ZalithLauncher/build/outputs/apk/debug/*.apk \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
-            --title "OMEGAN_LUNCHER build ${{ github.run_number }}" \
+            --title "VILLAGE_LAUNCHER build ${{ github.run_number }}" \
             --notes "Unofficial modified build of ZalithLauncher2 (GPL-3.0). Source: this repository."

@@ -18,6 +18,13 @@
 
 package com.movtery.layer_controller.layout
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -153,7 +160,21 @@ internal fun TextButton(
                 )
                 else -> error("Unknown widget type")
             }
-            RtLText(
+            val context = LocalContext.current
+            val uuid = (data as? ObservableNormalData)?.uuid
+            val image = uuid?.let { id ->
+                val revision = ButtonImages.revision
+                remember(id, revision) { ButtonImages.load(context, id)?.asImageBitmap() }
+            }
+            if (image != null) {
+                Image(
+                    bitmap = image,
+                    contentDescription = null,
+                    modifier = Modifier.matchParentSize().padding(4.dp),
+                    contentScale = ContentScale.Fit,
+                    filterQuality = FilterQuality.None
+                )
+            } else RtLText(
                 text = buttonTextStyle.text.translate(locale),
                 color = color,
                 fontSize = fontSize.sp,

@@ -18,7 +18,14 @@
 
 package com.movtery.zalithlauncher.ui.screens.main.control_editor.edit_widget
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.ui.platform.LocalContext
+import com.movtery.layer_controller.layout.ButtonImages
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -99,6 +106,7 @@ fun EditWidgetInfo(
                     )
                 }
                 is ObservableNormalData -> {
+                    item { ButtonImagePicker(data.uuid) }
                     commonInfos(
                         onPreviewRequested = onPreviewRequested,
                         onDismissRequested = onDismissRequested,
@@ -436,5 +444,23 @@ private fun LazyListScope.joystickInfos(
             }
         }
         ButtonSize.Type.WrapContent -> {}
+    }
+}
+@Composable
+private fun ButtonImagePicker(uuid: String) {
+    val context = LocalContext.current
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) ButtonImages.save(context, uuid, uri)
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Button(modifier = Modifier.weight(1f), onClick = { picker.launch("image/*") }) {
+            Text("انتخاب عکس")
+        }
+        Button(modifier = Modifier.weight(1f), onClick = { ButtonImages.remove(context, uuid) }) {
+            Text("حذف عکس")
+        }
     }
 }
