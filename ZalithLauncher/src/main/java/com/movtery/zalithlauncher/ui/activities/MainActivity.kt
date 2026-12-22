@@ -230,7 +230,7 @@ class MainActivity : BaseAppCompatActivity() {
         //检查更新
         if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
             lifecycleScope.launch {
-                launcherUpgradeViewModel.checkOnAppStart()
+                // update check disabled in this unofficial build
             }
         }
 
@@ -602,6 +602,7 @@ class MainActivity : BaseAppCompatActivity() {
      * 检查启动器更新
      */
     private fun checkUpdate() {
+        if (true) return // unofficial build: no official updates
         lifecycleScope.launch(Dispatchers.IO) {
             try {
                 val success = launcherUpgradeViewModel.checkManually(
